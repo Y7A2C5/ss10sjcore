@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Junior Seoul 2026 ✦ 行程表</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --rose: #d4607a;
+    --sky: #4a9ebe;
+    --sage: #7aab8a;
+    --muted: #8a8070;
+    --card: #fdfaf5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Serif TC', serif;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3rem 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.25);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    line-height: 1.1;
+    font-weight: 700;
+  }
+  header h1 span { color: var(--gold); font-style: italic; }
+  .header-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(245,240,232,0.5);
+    margin-top: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--ink);
+    display: flex;
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.75rem 1.2rem;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── MAIN ── */
+  main { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-text { font-size: 0.8rem; line-height: 1.6; }
+  .alert-text strong { color: var(--gold); display: block; margin-bottom: 0.2rem; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* ── DAY SECTION ── */
+  .day-section { margin-bottom: 3rem; }
+  .day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+    opacity: 0.12;
+  }
+  .day-meta { flex: 1; }
+  .day-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .day-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 0.15rem;
+  }
+  .day-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    align-self: center;
+  }
+  .badge-concert { background: rgba(212,96,122,0.12); color: var(--rose); border: 1px solid rgba(212,96,122,0.3); }
+  .badge-transit { background: rgba(74,158,190,0.12); color: var(--sky); border: 1px solid rgba(74,158,190,0.3); }
+  .badge-last { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 38px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--ink) 0%, rgba(26,26,46,0.1) 100%);
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 0 1rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+  }
+  .tl-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-align: right;
+    padding-top: 0.2rem;
+    line-height: 1.4;
+  }
+  .tl-dot {
+    position: absolute;
+    left: 34px;
+    top: 5px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    z-index: 1;
+  }
+  .tl-dot.dot-gold { border-color: var(--gold); background: var(--gold); }
+  .tl-dot.dot-rose { border-color: var(--rose); background: var(--rose); }
+  .tl-dot.dot-sky { border-color: var(--sky); background: var(--sky); }
+
+  .tl-card {
+    background: var(--card);
+    border: 1px solid rgba(26,26,46,0.1);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 1px 4px rgba(26,26,46,0.06);
+  }
+  .tl-card.card-concert {
+    background: #1a1a2e;
+    color: var(--cream);
+    border-color: rgba(212,96,122,0.4);
+    box-shadow: 0 2px 12px rgba(212,96,122,0.15);
+  }
+  .tl-card.card-warn {
+    background: rgba(201,168,76,0.06);
+    border-color: rgba(201,168,76,0.3);
+  }
+  .tl-card.card-transport {
+    background: rgba(74,158,190,0.05);
+    border-color: rgba(74,158,190,0.2);
+  }
+
+  .tl-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+  }
+  .tl-title .emoji { margin-right: 0.3rem; }
+  .tl-desc {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .card-concert .tl-desc { color: rgba(245,240,232,0.6); }
+  .tl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    background: rgba(26,26,46,0.07);
+    color: var(--muted);
+    border: 1px solid rgba(26,26,46,0.1);
+  }
+  .card-concert .tag { background: rgba(255,255,255,0.08); color: rgba(245,240,232,0.5); border-color: rgba(255,255,255,0.1); }
+  .tag-gold { background: rgba(201,168,76,0.1) !important; color: var(--gold) !important; border-color: rgba(201,168,76,0.3) !important; }
+  .tag-rose { background: rgba(212,96,122,0.1) !important; color: var(--rose) !important; border-color: rgba(212,96,122,0.3) !important; }
+
+  /* ── SUBWAY CARD ── */
+  .subway {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.5rem 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+  }
+  .subway-label { color: rgba(245,240,232,0.4); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .subway-route { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem; line-height: 1.8; }
+  .subway-line {
+    display: inline-flex; align-items: center;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 500;
+  }
+  .line-arex { background: #00a0e9; color: white; }
+  .line-1 { background: #0052a4; color: white; }
+  .line-2 { background: #00a84f; color: white; }
+  .line-5 { background: #996cac; color: white; }
+  .line-9 { background: #a17828; color: white; }
+  .subway-arrow { color: var(--gold); }
+  .subway-note { font-size: 0.62rem; color: rgba(245,240,232,0.4); margin-top: 0.5rem; }
+
+  /* ── TIP BOX ── */
+  .tip-box {
+    border-left: 3px solid var(--gold);
+    padding: 0.75rem 1rem;
+    background: rgba(201,168,76,0.05);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--ink);
+    margin: 0.5rem 0;
+  }
+  .tip-box strong { color: var(--gold); }
+
+  /* ── CONCERT BLOCK ── */
+  .concert-times {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .ct-item { text-align: center; }
+  .ct-label { font-family: 'DM Mono', monospace; font-size: 0.55rem; color: rgba(245,240,232,0.4); letter-spacing: 0.1em; text-transform: uppercase; }
+  .ct-time { font-family: 'DM Mono', monospace; font-size: 1rem; font-weight: 500; margin-top: 0.15rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    padding: 2rem 1.25rem;
+    border-top: 1px solid rgba(26,26,46,0.1);
+    margin-top: 2rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px dashed rgba(26,26,46,0.15);
+    margin: 1.5rem 0;
+  }
+
+  @media (max-width: 400px) {
+    header h1 { font-size: 1.75rem; }
+    .tl-card { padding: 0.7rem 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">✦ Travel Itinerary 2026</div>
+  <h1>Super Junior<br><span>Seoul Encore</span></h1>
+  <div class="header-sub">APR 2–6 · KSPO DOME · 5 DAYS 4 NIGHTS</div>
+</header>
+
+<nav>
+  <a href="#d1">4/2 抵達</a>
+  <a href="#d2">4/3 首場</a>
+  <a href="#d3">4/4 二場</a>
+  <a href="#d4">4/5 末場</a>
+  <a href="#d5">4/6 回程</a>
+</nav>
+
+<main>
+
+  <!-- PREP ALERT -->
+  <div class="alert" style="margin-top:1.5rem;">
+    <div class="alert-icon">💳</div>
+    <div class="alert-text">
+      <strong>出發前準備清單</strong>
+      Apple Pay 綁 T-money（地鐵/巴士刷卡）· WOWPASS 卡在仁川機場 3F Ezfly 櫃台領取（翰林茶館旁）· 演唱會票券截圖存離線 · 護照隨身帶（Olive Young 退稅用）
+    </div>
+  </div>
+
+  <!-- ══ DAY 1 ══ -->
+  <section class="day-section" id="d1">
+    <div class="day-header">
+      <div class="day-number">01</div>
+      <div class="day-meta">
+        <div class="day-date">Wednesday · April 2</div>
+        <div class="day-title">落地‧雲西安頓</div>
+      </div>
+      <span class="day-badge badge-transit">移動日</span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">18:55</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">✈️</span>台灣桃園 T1 起飛</div>
+          <div class="tl-desc">大韓航空 KE2028．飛行約 2.5 小時</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">22:35</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🛬</span>仁川機場 T2 落地</div>
+          <div class="tl-desc">入境後先領行李，再前往 3F Ezfly 領 WOWPASS 卡（翰林茶館旁），WOWPASS 機器在飯店對面，明天再儲值也可以</div>
+          <div class="tl-tags">
+            <span class="tag">護照入境</span>
+            <span class="tag">3F Ezfly → WOWPASS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">23:30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🚇</span>搭 AREX 至運西站</div>
+          <div class="tl-subway" style="margin-top:0.5rem; border-radius:6px; padding:0.7rem 0.9rem; font-size:0.68rem; background:var(--ink); color:var(--cream);">
+            <div class="subway-label">路線</div>
+            <div class="subway-route">
+              T2 地下 B1
+              <span class="subway-arrow">→</span>
+              <span class="subway-line line-arex">AREX</span>
+              <span class="subway-arrow">→</span>
+              운서역（運西）
+            </div>
+            <div class="subway-note">約 5 分鐘 · 刷 Apple Pay T-money</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">23:45</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card card-warn">
+          <div class="tl-title"><span class="emoji">🏨</span>酒店西雅圖 仁川機場店</div>
+          <div class="tl-desc">運西站 1 號出口步行約 10 分鐘．或叫 Kakao T 計程車更省力（深夜拖行李推薦）</div>
+          <div class="tl-tags">
+            <span class="tag">仁川廣域市 中區 雲西洞 2801-4</span>
+          </div>
+          <div class="tip-box" style="margin-top:0.6rem;">
+            <strong>💡 今晚任務</strong>：抵達後先確認 WOWPASS 機器位置（飯店對面），明天出發前儲值。深夜可在便利商店買宵夜，今晚好好休息。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ══ DAY 2 ══ -->
+  <section class="day-section" id="d2">
+    <div class="day-header">
+      <div class="day-number">02</div>
+      <div class="day-meta">
+        <div class="day-date">Thursday · April 3</div>
+        <div class="day-title">豆芽湯飯‧首場開唱</div>
+      </div>
+      <span class="day-badge badge-concert">🎤 場次一</span>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-time">07:00</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card card-warn">
+          <div class="tl-title"><span class="emoji">⏰</span>起床 · 飯店 Check-out</div>
+          <div class="tl-desc">今天行李要帶去吉洞 Airbnb 放，建議 7 點起床，整理好約 7:45 退房出發。早餐可在便利商店解決（飯店附近有 CU/GS25）</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">07:50</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🚇</span>運西 → 吉洞（地鐵）</div>
+          <div style="background:var(--ink); color:var(--cream); border-radius:6px; padding:0.7rem 0.9rem; margin-top:0.5rem; font-family:'DM Mono',monospace; font-size:0.68rem;">
+            <div style="color:rgba(245,240,232,0.4); font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.4rem;">完整路線 · 約 90 分鐘</div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.3rem; line-height:2;">
+              운서역
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-arex">AREX 普通</span>
+              <span style="color:var(--gold)">→</span>
+              김포공항역（金浦機場）
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-5">5號線</span>
+              <span style="color:var(--gold)">→</span>
+              천호역（千戶）
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-5">繼續搭</span>
+              <span style="color:var(--gold)">→</span>
+              길동역（吉洞）
+            </div>
+            <div style="color:rgba(245,240,232,0.4); font-size:0.62rem; margin-top:0.4rem;">全程刷 Apple Pay T-money · 約 2,800 KRW</div>
+          </div>
+          <div class="tip-box" style="margin-top:0.6rem;">
+            <strong>🧳 行李提醒</strong>：吉洞 Airbnb 若還未能 Check-in，可請房東先放行李（大多數 Airbnb 都可以）。或用 Kakao T 叫計程車直接帶行李過去，方便很多。
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">09:30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🏠</span>抵達吉洞 Airbnb · 放行李</div>
+          <div class="tl-desc">確認地址後放行李，若不能進房就請房東幫忙暫放。確認好 Check-in 時間。附近參考地標：O兄弟中餐館吉洞十字路口店</div>
+          <div class="tl-tags">
+            <span class="tag">首尔市 江东区 城内洞 378 附近</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">10:30</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🚇</span>吉洞 → 聖水洞（豆芽湯飯）</div>
+          <div style="background:var(--ink); color:var(--cream); border-radius:6px; padding:0.7rem 0.9rem; margin-top:0.5rem; font-family:'DM Mono',monospace; font-size:0.68rem;">
+            <div style="color:rgba(245,240,232,0.4); font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.4rem;">路線 · 約 20 分鐘</div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.3rem; line-height:2;">
+              길동역
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-5">5號線</span>
+              往 방화 方向
+              <span style="color:var(--gold)">→</span>
+              왕십리역（往十里）
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-2">換 2 號線</span>
+              <span style="color:var(--gold)">→</span>
+              뚝섬역（纛島/聖水）
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">11:00</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card card-warn">
+          <div class="tl-title"><span class="emoji">🍲</span>비사벌 全州豆芽湯飯（午餐）</div>
+          <div class="tl-desc">東海推薦的名店！只賣一種：콩나물국밥（豆芽湯飯）9,000 KRW。加生蛋拌入熱湯，附免費海苔和蝦。平日午餐人多，建議 11 點準點到</div>
+          <div class="tl-tags">
+            <span class="tag">성수동1가 1-2 Wangsimni-ro 6-gil</span>
+            <span class="tag tag-gold">9,000 KRW</span>
+            <span class="tag">週一–日 7:00–22:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">12:15</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">☕</span>聖水洞散步 · 咖啡時光</div>
+          <div class="tl-desc">聖水洞是首爾文青聖地，飯後可散步 30–45 分鐘。這裡有很多特色咖啡廳和概念店，隨意逛逛感受氛圍。今天演唱會最晚，下午時間充足，不用趕</div>
+          <div class="tl-tags">
+            <span class="tag">Cafe Onion / Daelim Warehouse 附近</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">15:30</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🚇</span>聖水洞 → KSPO Dome</div>
+          <div style="background:var(--ink); color:var(--cream); border-radius:6px; padding:0.7rem 0.9rem; margin-top:0.5rem; font-family:'DM Mono',monospace; font-size:0.68rem;">
+            <div style="color:rgba(245,240,232,0.4); font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.4rem;">路線 · 約 35 分鐘</div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.3rem; line-height:2;">
+              뚝섬역（纛島）
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-2">2號線</span>
+              往 성수 方向
+              <span style="color:var(--gold)">→</span>
+              잠실역（蠶室）
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-9">換 9 號線</span>
+              <span style="color:var(--gold)">→</span>
+              올림픽공원역（奧林匹克公園）
+            </div>
+            <div style="color:rgba(245,240,232,0.4); font-size:0.62rem; margin-top:0.4rem;">下車後步行約 10 分鐘至 KSPO Dome 正門</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">16:30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🏟️</span>抵達 KSPO Dome · 周邊區探索</div>
+          <div class="tl-desc">今天無彩排票，16:30 前抵達可先逛官方周邊販賣區、看應援物，熟悉場館動線和廁所位置</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">18:30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🚶</span>全席入場</div>
+          <div class="tl-desc">進場後找好座位，確認螢光棒電池、手機充飽電、手機殼收起來（有時保全會要求）</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">20:00</div>
+        <div class="tl-dot dot-rose"></div>
+        <div class="tl-card card-concert">
+          <div class="tl-title"><span class="emoji">✨</span>Super Junior Encore — Day 1</div>
+          <div class="tl-desc">首場！預計演出 2–2.5 小時</div>
+          <div class="concert-times">
+            <div class="ct-item">
+              <div class="ct-label">入場</div>
+              <div class="ct-time" style="color:var(--sky)">18:30</div>
+            </div>
+            <div class="ct-item">
+              <div class="ct-label">開演</div>
+              <div class="ct-time" style="color:var(--rose)">20:00</div>
+            </div>
+            <div class="ct-item">
+              <div class="ct-label">預計結束</div>
+              <div class="ct-time" style="color:var(--gold)">22:30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">22:45</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🚇</span>KSPO → 松坡渡口站 宵夜</div>
+          <div style="background:var(--ink); color:var(--cream); border-radius:6px; padding:0.7rem 0.9rem; margin-top:0.5rem; font-family:'DM Mono',monospace; font-size:0.68rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.3rem; line-height:2;">
+              올림픽공원역
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-9">9號線</span>
+              一站
+              <span style="color:var(--gold)">→</span>
+              송파나루역（松坡渡口）
+            </div>
+            <div style="color:rgba(245,240,232,0.4); font-size:0.62rem; margin-top:0.3rem;">下車後步行約 10 分鐘</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">23:10</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card card-warn">
+          <div class="tl-title"><span class="emoji">🥘</span>本家王脊土豆湯（本가왕등뼈감자탕）宵夜</div>
+          <div class="tl-desc">豬脊骨馬鈴薯湯，濃郁暖身！演唱會後補充體力的最佳選擇。深夜後記得確認是否還在營業</div>
+          <div class="tl-tags">
+            <span class="tag">송파나루역 步行約 10 分鐘</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">00:30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🏠</span>返回吉洞 Airbnb · 休息</div>
+          <div class="tl-desc">明天要 06:30 起床排周邊，盡量 01:00 前就寢！</div>
+          <div class="tip-box" style="margin-top:0.5rem;">
+            <strong>⚠️ 明天很早</strong>：周邊排隊越早越好，建議設 6:00 鬧鐘，6:30 出發。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ══ DAY 3 ══ -->
+  <section class="day-section" id="d3">
+    <div class="day-header">
+      <div class="day-number">03</div>
+      <div class="day-meta">
+        <div class="day-date">Friday · April 4</div>
+        <div class="day-title">周邊大作戰‧石村湖‧二場</div>
+      </div>
+      <span class="day-badge badge-concert">🎤 場次二</span>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-time">06:00</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card card-warn">
+          <div class="tl-title"><span class="emoji">⏰</span>起床 · 輕裝出發</div>
+          <div class="tl-desc">今天不用帶行李，輕裝上陣。帶：票券截圖、WOWPASS、手機充電器、暖暖包（4月清晨仍涼）、折疊袋（裝周邊用）</div>
+          <div class="tl-tags">
+            <span class="tag tag-gold">必帶暖暖包</span>
+            <span class="tag">折疊購物袋</span>
+            <span class="tag">行動電源</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">06:30</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🚇</span>吉洞 → 奧林匹克公園站</div>
+          <div style="background:var(--ink); color:var(--cream); border-radius:6px; padding:0.7rem 0.9rem; margin-top:0.5rem; font-family:'DM Mono',monospace; font-size:0.68rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.3rem; line-height:2;">
+              길동역
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-5">5號線</span>
+              <span style="color:var(--gold)">→</span>
+              올림픽공원역
+            </div>
+            <div style="color:rgba(245,240,232,0.4); font-size:0.62rem; margin-top:0.3rem;">約 20 分鐘直達</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">07:00</div>
+        <div class="tl-dot dot-rose"></div>
+        <div class="tl-card card-warn">
+          <div class="tl-title"><span class="emoji">🛍️</span>KSPO 官方周邊排隊</div>
+          <div class="tl-desc">周邊販售時間通常比入場時間早開始。排隊時可觀察其他 ELF 的規律，注意有無現場領號系統（部分演唱會會發號碼牌）</div>
+          <div class="tl-tags">
+            <span class="tag tag-rose">現金 + WOWPASS 都準備</span>
+            <span class="tag">照單確認品項</span>
+          </div>
+          <div class="tip-box" style="margin-top:0.6rem;">
+            <strong>💡 周邊攻略</strong>：熱門品項（毛巾、應援棒）最快賣完，抵達後先確認購買優先順序。若有多種付款方式，WOWPASS 最方便。
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">10:00</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🥐</span>周邊完成 · 附近吃早午餐</div>
+          <div class="tl-desc">奧林匹克公園附近有便利商店和咖啡廳，補充體力後準備前往石村湖賞櫻</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">11:00</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🚇</span>奧林匹克公園 → 石村湖</div>
+          <div style="background:var(--ink); color:var(--cream); border-radius:6px; padding:0.7rem 0.9rem; margin-top:0.5rem; font-family:'DM Mono',monospace; font-size:0.68rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.3rem; line-height:2;">
+              올림픽공원역
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-9">9號線</span>
+              <span style="color:var(--gold)">→</span>
+              석촌역（石村）2號出口
+            </div>
+            <div style="color:rgba(245,240,232,0.4); font-size:0.62rem; margin-top:0.3rem;">步行即達石村湖 · 約 15 分鐘</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">11:30</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🌸</span>石村湖公園 賞櫻</div>
+          <div class="tl-desc">4月初正是首爾櫻花季！石村湖是城內最美賞櫻點之一，湖面倒影 + 樂天世界塔背景，絕對值得拍照留念。東湖 + 西湖繞一圈約 1 小時</div>
+          <div class="tl-tags">
+            <span class="tag">免費入場</span>
+            <span class="tag">24小時開放</span>
+            <span class="tag tag-gold">春季必打卡</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">13:00</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🍽️</span>蠶室/石村附近午餐</div>
+          <div class="tl-desc">石村湖旁有很多餐廳，或可走去蠶室站美食街。推薦選項：韓式烤肉、냉면（冷麵）、or 隨意找家當地食堂</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">14:00</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card card-warn">
+          <div class="tl-title"><span class="emoji">💄</span>Olive Young 松坡/蠶室店</div>
+          <div class="tl-desc">距場館最近的 Olive Young 就在蠶室站附近（Lotte World Mall 地下也有），採買完直接搭一站地鐵回 KSPO，超方便！滿 3 萬 KRW 記得帶護照退稅</div>
+          <div class="tl-tags">
+            <span class="tag">석촌역 / 잠실역 附近</span>
+            <span class="tag tag-gold">護照退稅 ≥30,000 KRW</span>
+            <span class="tag">10:00–21:30</span>
+          </div>
+          <div class="tip-box" style="margin-top:0.6rem;">
+            <strong>🧴 購物清單建議</strong>：先在台灣整理好想買的品牌/品項，韓文名稱截圖備用。熱門：isntree、COSRX、Beauty of Joseon、round lab
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">15:30</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🚇</span>蠶室 → KSPO Dome</div>
+          <div style="background:var(--ink); color:var(--cream); border-radius:6px; padding:0.7rem 0.9rem; margin-top:0.5rem; font-family:'DM Mono',monospace; font-size:0.68rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.3rem; line-height:2;">
+              잠실역
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-9">9號線</span>
+              <span style="color:var(--gold)">→</span>
+              올림픽공원역
+            </div>
+            <div style="color:rgba(245,240,232,0.4); font-size:0.62rem; margin-top:0.3rem;">一站 · 步行 10 分鐘至場館</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">16:00</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🏟️</span>抵達 KSPO · 站席等候</div>
+          <div class="tl-desc">4/4 站席等候 16:00 開始，盡量這時到，喜歡的位置要靠自己搶！</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">16:30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🚶</span>全席入場 16:30</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">18:00</div>
+        <div class="tl-dot dot-rose"></div>
+        <div class="tl-card card-concert">
+          <div class="tl-title"><span class="emoji">✨</span>Super Junior Encore — Day 2</div>
+          <div class="tl-desc">第二場！預計演出 2–2.5 小時</div>
+          <div class="concert-times">
+            <div class="ct-item">
+              <div class="ct-label">入場</div>
+              <div class="ct-time" style="color:var(--sky)">16:30</div>
+            </div>
+            <div class="ct-item">
+              <div class="ct-label">開演</div>
+              <div class="ct-time" style="color:var(--rose)">18:00</div>
+            </div>
+            <div class="ct-item">
+              <div class="ct-label">預計結束</div>
+              <div class="ct-time" style="color:var(--gold)">20:30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">21:00</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🍖</span>晚餐 · 返回吉洞</div>
+          <div class="tl-desc">演唱會結束後可在吉洞附近找晚餐，或便利商店解決。明天末場，好好補充體力！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ══ DAY 4 ══ -->
+  <section class="day-section" id="d4">
+    <div class="day-header">
+      <div class="day-number">04</div>
+      <div class="day-meta">
+        <div class="day-date">Saturday · April 5</div>
+        <div class="day-title">聖水洞‧末場落幕</div>
+      </div>
+      <span class="day-badge badge-last">🌟 末場</span>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-time">08:30</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">☀️</span>起床 · 悠閒早餐</div>
+          <div class="tl-desc">末場 17:00 開演，今天節奏相對輕鬆。吃個好早餐，整理下昨天買的周邊戰利品</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">10:00</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🚇</span>吉洞 → 聖水洞</div>
+          <div style="background:var(--ink); color:var(--cream); border-radius:6px; padding:0.7rem 0.9rem; margin-top:0.5rem; font-family:'DM Mono',monospace; font-size:0.68rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.3rem; line-height:2;">
+              길동역
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-5">5號線</span>
+              <span style="color:var(--gold)">→</span>
+              왕십리역
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-2">換 2 號線</span>
+              <span style="color:var(--gold)">→</span>
+              성수역（聖水）
+            </div>
+            <div style="color:rgba(245,240,232,0.4); font-size:0.62rem; margin-top:0.3rem;">約 25 分鐘</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">10:30</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🛍️</span>聖水洞深度漫遊</div>
+          <div class="tl-desc">首爾最有個性的街區！主要逛點：咖啡廳（Cafe Onion 最知名，週末要排隊）、文青選品店、韓系服裝概念店、拍貼機。週日人多，熱門咖啡廳建議提早去</div>
+          <div class="tl-tags">
+            <span class="tag">성수역 2/3 號出口</span>
+            <span class="tag">Cafe Onion 聖水店</span>
+            <span class="tag">Daelim Warehouse</span>
+          </div>
+          <div class="tip-box" style="margin-top:0.6rem;">
+            <strong>⚠️ 時間提醒</strong>：今天末場 15:30 全席入場、17:00 開演，14:00 前要從聖水洞出發，預留交通時間！
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">13:00</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🍜</span>聖水洞午餐</div>
+          <div class="tl-desc">聖水洞有很多網紅餐廳，可提前查好想吃的。或者豆芽湯飯就在附近，前一天沒吃夠的話可以再來一碗！</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">14:00</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🚇</span>聖水洞 → KSPO Dome（末場）</div>
+          <div style="background:var(--ink); color:var(--cream); border-radius:6px; padding:0.7rem 0.9rem; margin-top:0.5rem; font-family:'DM Mono',monospace; font-size:0.68rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.3rem; line-height:2;">
+              성수역
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-2">2號線</span>
+              <span style="color:var(--gold)">→</span>
+              잠실역
+              <span style="color:var(--gold)">→</span>
+              <span class="subway-line line-9">換 9 號線</span>
+              <span style="color:var(--gold)">→</span>
+              올림픽공원역
+            </div>
+            <div style="color:rgba(245,240,232,0.4); font-size:0.62rem; margin-top:0.3rem;">約 40 分鐘 · 末場人多請提早出發</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">15:00</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🏟️</span>抵達 KSPO · 站席等候 15:00</div>
+          <div class="tl-desc">末場人潮最多，提早到場確保好位置</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">15:30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">🚶</span>全席入場 15:30</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">17:00</div>
+        <div class="tl-dot dot-rose"></div>
+        <div class="tl-card card-concert">
+          <div class="tl-title"><span class="emoji">🌟</span>Super Junior Encore — 末場</div>
+          <div class="tl-desc">最後一場，好好享受每一首歌！</div>
+          <div class="concert-times">
+            <div class="ct-item">
+              <div class="ct-label">入場</div>
+              <div class="ct-time" style="color:var(--sky)">15:30</div>
+            </div>
+            <div class="ct-item">
+              <div class="ct-label">開演</div>
+              <div class="ct-time" style="color:var(--rose)">17:00</div>
+            </div>
+            <div class="ct-item">
+              <div class="ct-label">預計結束</div>
+              <div class="ct-time" style="color:var(--gold)">19:30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">20:00</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card card-warn">
+          <div class="tl-title"><span class="emoji">🥩</span>吉洞附近慶功宴晚餐</div>
+          <div class="tl-desc">末場結束後返回吉洞，找一家烤肉或土豆湯犒賞自己！三天安可場圓滿完成 🎉</div>
+          <div class="tip-box" style="margin-top:0.5rem;">
+            <strong>⚠️ 明天超早</strong>：回到 Airbnb 後立刻打包行李！明天 04:30 就要出門，建議今晚 23:00 前就寢。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ══ DAY 5 ══ -->
+  <section class="day-section" id="d5">
+    <div class="day-header">
+      <div class="day-number">05</div>
+      <div class="day-meta">
+        <div class="day-date">Sunday · April 6</div>
+        <div class="day-title">回程·帶著回憶飛走</div>
+      </div>
+      <span class="day-badge badge-transit">回家日</span>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-time">04:30</div>
+        <div class="tl-dot dot-gold"></div>
+        <div class="tl-card card-warn">
+          <div class="tl-title"><span class="emoji">⏰</span>起床 · 退房</div>
+          <div class="tl-desc">行李昨晚已打包好，退房前確認：護照、機票截圖、WOWPASS（剩餘金額可退款）、所有周邊戰利品都帶上</div>
+          <div class="tl-tags">
+            <span class="tag tag-gold">護照</span>
+            <span class="tag">機票截圖</span>
+            <span class="tag">手機充電到 100%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">04:50</div>
+        <div class="tl-dot dot-sky"></div>
+        <div class="tl-card card-transport">
+          <div class="tl-title"><span class="emoji">🚌</span>搭 6200 機場巴士</div>
+          <div style="background:var(--ink); color:var(--cream); border-radius:6px; padding:0.7rem 0.9rem; margin-top:0.5rem; font-family:'DM Mono',monospace; font-size:0.68rem;">
+            <div style="color:rgba(245,240,232,0.4); font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.5rem;">6200 號巴士班次（→ 仁川 T2）</div>
+            <div style="display:flex; gap:0.5rem; margin-bottom:0.3rem; flex-wrap:wrap;">
+              <span style="background:rgba(201,168,76,0.2); color:var(--gold); padding:0.2rem 0.6rem; border-radius:4px;">05:11 ⭐ 推薦搭這班</span>
+              <span style="color:rgba(245,240,232,0.5); padding:0.2rem 0.6rem;">05:32</span>
+              <span style="color:rgba(245,240,232,0.5); padding:0.2rem 0.6rem;">05:54</span>
+            </div>
+            <div style="color:rgba(245,240,232,0.4); font-size:0.62rem;">刷 Apple Pay T-money · 17,000 KRW · 約 90 分鐘</div>
+            <div style="color:rgba(245,240,232,0.4); font-size:0.62rem; margin-top:0.2rem;">搭車地點：吉洞十字路口附近站牌（提前 Google 確認）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">06:45</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-title"><span class="emoji">✈️</span>抵達仁川 T2 · 辦理登機</div>
+          <div class="tl-desc">距起飛 3.5 小時，時間充裕。可在機場吃早餐、最後逛免稅店、或把剩餘韓幣在機場換回台幣</div>
+          <div class="tl-tags">
+            <span class="tag">大韓航空 Check-in 櫃台</span>
+            <span class="tag">行李托運</span>
+            <span class="tag">免稅店最後採買</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">10:30</div>
+        <div class="tl-dot dot-rose"></div>
+        <div class="tl-card card-concert" style="background:#1a2e1a; border-color:rgba(122,171,138,0.4);">
+          <div class="tl-title" style="color:var(--cream);"><span class="emoji">✈️</span>KE2021 起飛 → 台灣</div>
+          <div class="tl-desc" style="color:rgba(245,240,232,0.6);">仁川 10:30 → 桃園 12:10　帶著滿滿的回憶和周邊，平安回家 💙</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BUDGET SUMMARY -->
+  <div class="alert" style="flex-direction:column; gap:0.75rem;">
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <span style="font-size:1.1rem;">💰</span>
+      <strong style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase;">參考預算（不含機票＋門票＋購物）</strong>
+    </div>
+    <div style="font-family:'DM Mono',monospace; font-size:0.7rem; line-height:2; color:rgba(245,240,232,0.7);">
+      地鐵交通 ≒ 25,000 KRW<br>
+      機場巴士 ≒ 17,000 KRW<br>
+      餐費（5天）≒ 150,000–200,000 KRW<br>
+      雜支（咖啡/便利店）≒ 30,000–50,000 KRW<br>
+      <span style="color:var(--gold); margin-top:0.3rem; display:block;">建議準備 ≒ 300,000–350,000 KRW（約 NT$7,000–8,000）</span>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Super Junior 2026 Encore Tour · KSPO Dome Seoul<br>
+  Apr 3–5 · Made with 💙 for ELF
+</footer>
+
+</body>
+</html>
